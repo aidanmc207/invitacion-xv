@@ -54,11 +54,7 @@ window.INVITACION = {
   // o un enlace de YouTube ("https://youtu.be/XXXXXXXXXXX"). Agrega &t=30 al enlace
   // de YouTube para que empiece en el segundo 30. Lista vacía [] = sin música.
   musica: [
-    "musica/fix-you.mp3",
-    "musica/catch-me.mp3",
-    "musica/losing-someone.mp3",
-    "musica/the-climb.mp3",
-    "musica/leshan-buddha.mp3",
+    "musica/leshan-buddha.mp3"
   ],
 
   // Fotos de la sección "Momentos", en el orden en que se muestran (la primera sale destacada).
