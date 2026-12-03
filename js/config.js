@@ -29,7 +29,7 @@ window.INVITACION = {
     hora: "5:00 p.m.",
     lugar: "Granja La Loma",
     direccion: "Aguas Zarcas, San Carlos",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Granja+La+Loma+Aguas+Zarcas",
+    mapa: "https://maps.app.goo.gl/DHSQ7sftj6y3EngC6",
   },
 
   vestimenta: {
