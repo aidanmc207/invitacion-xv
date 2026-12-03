@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Amatic+SC:wght@700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=12">
-  <script src="js/config.js?v=12"></script>
+  <link rel="stylesheet" href="css/styles.css?v=13">
+  <script src="js/config.js?v=13"></script>
 </head>
 <body class="bloqueado">
 
@@ -60,7 +60,6 @@
         <circle cx="89" cy="15.5" r="1.8"/><circle cx="164.5" cy="57.5" r="1.5"/>
       </g>
     </symbol>
-    <symbol id="i-iglesia" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2v4M10 4h4M12 6l-5 5v10h10V11zM4 21h16M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
     <symbol id="i-copa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8M7.5 7h9"/></symbol>
   </svg>
 
@@ -161,7 +160,7 @@
       <h2 class="titulo-script metal revelar">¿Me acompañas?</h2>
       <p class="revelar">Por favor confirma antes del <strong data-campo="rsvp.fechaLimite"></strong>.</p>
       <p class="pases revelar" data-invitado hidden>
-        Invitación para <strong data-invitado-nombre></strong> · <span id="pases-texto"></span>
+        Invitación para <strong data-invitado-nombre></strong>
       </p>
 
       <div class="aviso" id="ya-respondio" hidden>
@@ -176,12 +175,10 @@
           <label class="opcion"><input type="radio" name="asistencia" value="no"><span>No podré asistir</span></label>
         </fieldset>
 
-        <div class="campo" id="campo-cantidad">
-          <label for="cantidad">Cantidad de personas</label>
-          <select id="cantidad" name="cantidad"></select>
+        <div class="campo">
+          <label for="nombre">Tu nombre completo</label>
+          <input id="nombre" name="nombre" type="text" required maxlength="80" autocomplete="name">
         </div>
-
-        <div id="nombres"></div>
 
         <div class="campo">
           <label for="telefono">Teléfono <small>(opcional)</small></label>
@@ -230,6 +227,6 @@
     <span></span><span></span><span></span>
   </button>
 
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>

@@ -7,11 +7,9 @@
   var CLAVE_LOCAL = "rsvp-xv-enviado";
   var reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- Parámetros del enlace (?invitado=Familia%20Pérez&pases=4&tema=gala) ----------
+  // ---------- Parámetros del enlace (?invitado=María%20Pérez&tema=gala) ----------
   var params = new URLSearchParams(location.search);
   var invitado = (params.get("invitado") || "").trim().slice(0, 80);
-  var pases = parseInt(params.get("pases"), 10);
-  var maxPersonas = pases > 0 ? Math.min(pases, 20) : C.rsvp.maxPersonas;
 
   var tema = params.get("tema") || C.tema;
   document.documentElement.dataset.theme = tema;
@@ -39,13 +37,11 @@
   if (invitado) {
     $$("[data-invitado]").forEach(function (el) { el.hidden = false; });
     $$("[data-invitado-nombre]").forEach(function (el) { el.textContent = invitado; });
-    $("#pases-texto").textContent = maxPersonas === 1 ? "1 pase" : maxPersonas + " pases";
   }
 
   // ---------- Tarjetas de evento ----------
   var eventos = $("#eventos");
   [
-    { datos: C.ceremonia, icono: "i-iglesia" },
     { datos: C.recepcion, icono: "i-copa" },
   ].forEach(function (ev) {
     var d = ev.datos;
@@ -403,46 +399,10 @@
 
   // ---------- Formulario de confirmación ----------
   var form = $("#form-rsvp");
-  var selCantidad = $("#cantidad");
-  var contNombres = $("#nombres");
+  var inputNombre = $("#nombre");
   var errorEl = $("#error");
 
-  for (var n = 1; n <= maxPersonas; n++) {
-    var opt = document.createElement("option");
-    opt.value = n;
-    opt.textContent = n === 1 ? "1 persona" : n + " personas";
-    selCantidad.appendChild(opt);
-  }
-
   function asiste() { return form.asistencia.value === "si"; }
-
-  function renderNombres() {
-    var total = asiste() ? parseInt(selCantidad.value, 10) : 1;
-    var previos = $$("#nombres input").map(function (i) { return i.value; });
-    contNombres.innerHTML = "";
-    for (var i = 0; i < total; i++) {
-      var div = document.createElement("div");
-      div.className = "campo nombre-item";
-      var id = "nombre-" + i;
-      var etiqueta = !asiste() ? "Tu nombre completo"
-        : i === 0 ? "Nombre completo (persona 1 · tú)"
-        : "Nombre completo (persona " + (i + 1) + ")";
-      div.innerHTML = '<label for="' + id + '"></label><input type="text" required maxlength="80" autocomplete="' + (i === 0 ? "name" : "off") + '">';
-      div.querySelector("label").textContent = etiqueta;
-      var input = div.querySelector("input");
-      input.id = id;
-      input.value = previos[i] || "";
-      contNombres.appendChild(div);
-    }
-  }
-
-  function alCambiarAsistencia() {
-    $("#campo-cantidad").hidden = !asiste();
-    renderNombres();
-  }
-  $$('input[name="asistencia"]').forEach(function (r) { r.addEventListener("change", alCambiarAsistencia); });
-  selCantidad.addEventListener("change", renderNombres);
-  alCambiarAsistencia();
 
   function mostrarError(msg) {
     errorEl.textContent = msg;
@@ -453,24 +413,20 @@
     e.preventDefault();
     mostrarError("");
 
-    var inputs = $$("#nombres input");
-    var vacio = null;
-    inputs.forEach(function (i) {
-      var malo = i.value.trim().length < 2;
-      i.setAttribute("aria-invalid", malo ? "true" : "false");
-      if (malo && !vacio) vacio = i;
-    });
-    if (vacio) {
-      mostrarError("Por favor escribe el nombre de cada persona.");
-      vacio.focus();
+    var nombre = inputNombre.value.trim();
+    var malo = nombre.length < 2;
+    inputNombre.setAttribute("aria-invalid", malo ? "true" : "false");
+    if (malo) {
+      mostrarError("Por favor escribe tu nombre completo.");
+      inputNombre.focus();
       return;
     }
 
-    var nombres = inputs.map(function (i) { return i.value.trim(); });
+    var nombres = [nombre];
     var datos = {
       invitacion: invitado,
       asistencia: form.asistencia.value,
-      cantidad: asiste() ? nombres.length : 0,
+      cantidad: asiste() ? 1 : 0,
       nombres: JSON.stringify(nombres),
       telefono: form.telefono.value.trim(),
       mensaje: form.mensaje.value.trim(),
@@ -514,7 +470,7 @@
     $("#ya-respondio").hidden = true;
     $("#exito-titulo").textContent = si ? "¡Gracias por confirmar!" : "¡Gracias por avisarnos!";
     $("#exito-texto").textContent = si
-      ? (nombres.length === 1 ? "Registramos tu asistencia:" : "Registramos la asistencia de " + nombres.length + " personas:")
+      ? "Registramos tu asistencia:"
       : "Lamentamos que no puedas acompañarnos. ¡Te tendremos presente!";
     var lista = $("#exito-lista");
     lista.innerHTML = "";

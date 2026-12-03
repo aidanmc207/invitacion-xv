@@ -23,7 +23,7 @@
 <body>
   <div class="gen">
     <h1 class="titulo-script metal">Enlaces personalizados</h1>
-    <p>Escribe un invitado por línea con el formato <strong>Nombre, pases</strong>. Cada enlace saluda al invitado por su nombre y limita cuántas personas puede confirmar.</p>
+    <p>Escribe un invitado por línea. Cada enlace saluda al invitado por su nombre.</p>
     <div class="campo">
       <label for="lista">Invitados</label>
       <textarea id="lista"></textarea>
@@ -43,18 +43,16 @@
         var salida = document.getElementById("salida");
         salida.innerHTML = "";
         document.getElementById("lista").value.split("\n").forEach(function (linea) {
-          var partes = linea.split(",");
-          var nombre = partes[0].trim();
+          var nombre = linea.split(",")[0].trim();
           if (!nombre) return;
-          var pases = parseInt(partes[1], 10) || 1;
-          var url = base.value.trim() + "?invitado=" + encodeURIComponent(nombre) + "&pases=" + pases;
+          var url = base.value.trim() + "?invitado=" + encodeURIComponent(nombre);
           var texto = "¡Hola " + nombre + "! Con mucho cariño te invito a celebrar mis XV años. Abre tu invitación aquí: " + url;
           var fila = document.createElement("div");
           fila.className = "fila";
           fila.innerHTML = "<strong></strong><code></code><div class='acciones'>" +
             "<button class='boton boton--borde' type='button'>Copiar enlace</button>" +
             "<a class='boton' target='_blank' rel='noopener'>Enviar por WhatsApp</a></div>";
-          fila.querySelector("strong").textContent = nombre + " · " + pases + (pases === 1 ? " pase" : " pases");
+          fila.querySelector("strong").textContent = nombre;
           fila.querySelector("code").textContent = url;
           fila.querySelector("a").href = "https://wa.me/?text=" + encodeURIComponent(texto);
           var copiar = fila.querySelector("button");

@@ -8,7 +8,7 @@ Invitación web para una fiesta de quince años: sobre animado que se abre, cuen
 |---|---|
 | `js/config.js` | **El único archivo que hay que editar**: nombre, fecha, lugares, textos, paleta, URL del formulario. |
 | `index.html` | La invitación. |
-| `generador.html` | Crea enlaces personalizados por invitado (con nombre y número de pases) y los envía por WhatsApp. |
+| `generador.html` | Crea enlaces personalizados por invitado (con su nombre) y los envía por WhatsApp. |
 | `google-apps-script/Codigo.gs` | Código que se pega en Google Sheets para recibir las confirmaciones. |
 | `css/styles.css` | Estilos y las 6 paletas de color. |
 
@@ -51,20 +51,20 @@ Consejos:
 
 ## 3. Enlaces personalizados (recomendado)
 
-Abre `https://<tu-usuario>.github.io/<repositorio>/generador.html`, escribe un invitado por línea (`Familia Pérez, 4`) y obtendrás para cada uno:
+Abre `https://<tu-usuario>.github.io/<repositorio>/generador.html`, escribe un invitado por línea (`María Pérez`) y obtendrás para cada uno:
 
-- un enlace como `…/?invitado=Familia%20P%C3%A9rez&pases=4` que saluda por nombre y **limita a 4** las personas que puede confirmar;
+- un enlace como `…/?invitado=Mar%C3%ADa%20P%C3%A9rez` que saluda por nombre;
 - un botón para enviarlo por WhatsApp con un mensaje listo.
 
 En la hoja, la columna **Invitación** indica de qué enlace vino cada respuesta, así sabes quién falta por responder.
-Si prefieres un solo enlace para todos, comparte la dirección normal: permite hasta `maxPersonas` personas (configurable).
+Si prefieres un solo enlace para todos, comparte la dirección normal. En cualquier caso, cada persona confirma solo su propia asistencia.
 
 ## 4. Personalizar
 
 Todo en `js/config.js`:
 
 - `nombre`, `fecha`, `fechaTexto`, `frase`, `padres`, `padrinos`
-- `ceremonia` y `recepcion` (hora, lugar, dirección y enlace de Google Maps)
+- `recepcion` (hora, lugar, dirección y enlace de Google Maps)
 - `vestimenta`, `regalos`, `rsvp.fechaLimite`, `rsvp.maxPersonas`
 - `musica`: lista de canciones que suenan **en orden aleatorio** al abrir el sobre (al terminar una sigue otra). Cada una puede ser un `.mp3` subido al repositorio (`musica/cancion.mp3`) o un enlace de YouTube (`https://youtu.be/…`; agrega `&t=30` para empezar en el segundo 30). Con YouTube pueden salir anuncios antes de la canción y algunos videos no permiten reproducirse fuera de YouTube (se saltan solos); los `.mp3` son lo más confiable.
 - `fotos`: lista de fotos de la sección **Momentos**, en el orden en que se muestran (la primera sale más grande). Súbelas a la carpeta `fotos/` (de preferencia `.jpg` de no más de ~1400 px por lado para que carguen rápido) y escribe su ruta, por ejemplo `"fotos/momento-01.jpg"`. Al tocar una foto se abre en grande y se puede pasar a la siguiente con las flechas o deslizando el dedo. Lista vacía `[]` = la sección no aparece.

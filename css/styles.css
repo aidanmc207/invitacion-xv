@@ -453,7 +453,6 @@ body.con-visor { overflow: hidden; }
 .campo textarea { resize: vertical; }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--btn); }
 .campo input[aria-invalid="true"] { border-color: #C0392B; }
-#nombres { display: flex; flex-direction: column; gap: .8rem; }
 .nombre-item { animation: entrar .35s ease both; }
 @keyframes entrar { from { opacity: 0; transform: translateY(-6px); } }
 .error { color: #B03A2E; font-size: 1rem; }

@@ -24,14 +24,6 @@ window.INVITACION = {
   padres: ["Uarner Blanco Morales", "Ana Yancy Rodríguez Salazar"],
  
 
-  ceremonia: {
-    titulo: "Misa",
-    hora: "3:00 p.m.",
-    lugar: "Granja La Loma",
-    direccion: "Aguas Zarcas, San Carlos",
-    mapa: "https://www.google.com/maps/search/?api=1&query=Granja+La+Loma+Aguas+Zarcas",
-  },
-
   recepcion: {
     titulo: "Recepción",
     hora: "5:00 p.m.",
@@ -52,8 +44,6 @@ window.INVITACION = {
 
   rsvp: {
     fechaLimite: "Viernes 4 de diciembre de 2026",
-    // Máximo de personas por confirmación (si el enlace no trae ?pases=N)
-    maxPersonas: 6,
     // Pega aquí la URL de tu aplicación web de Google Apps Script (ver README).
     // Mientras esté vacía, el formulario funciona en "modo demostración" y no guarda nada.
     urlGoogleScript: "https://script.google.com/macros/s/AKfycbx-fGlsQx9mclwjSGDWIDmmsC5vII0DbjRM1rzLP1JgjBY0p3s8Y45lztIUXjgYsswQ/exec",
