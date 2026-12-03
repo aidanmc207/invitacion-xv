@@ -39,11 +39,11 @@ window.INVITACION = {
 
   regalos: {
     texto:
-      "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá un buzón para sobres el día del evento.",
+      "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, con mucho cariño te pido que no traigas regalos y que, en su lugar, sea en efectivo. Habrá un buzón para sobres el día del evento. ¡Gracias de corazón!",
   },
 
   rsvp: {
-    fechaLimite: "Viernes 4 de diciembre de 2026",
+    fechaLimite: "Domingo 20 de diciembre de 2026",
     // Pega aquí la URL de tu aplicación web de Google Apps Script (ver README).
     // Mientras esté vacía, el formulario funciona en "modo demostración" y no guarda nada.
     urlGoogleScript: "https://script.google.com/macros/s/AKfycbx-fGlsQx9mclwjSGDWIDmmsC5vII0DbjRM1rzLP1JgjBY0p3s8Y45lztIUXjgYsswQ/exec",
