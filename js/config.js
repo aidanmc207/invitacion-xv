@@ -39,7 +39,7 @@ window.INVITACION = {
 
   regalos: {
     texto:
-      "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, con mucho cariño te pido que no traigas regalos y que, en su lugar, sea en efectivo. Habrá un buzón para sobres el día del evento. ¡Gracias de corazón!",
+      "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá un buzón para sobres el día del evento.",
   },
 
   rsvp: {
